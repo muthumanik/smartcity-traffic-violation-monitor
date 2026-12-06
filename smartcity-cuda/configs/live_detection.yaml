@@ -1,0 +1,22 @@
+%YAML:1.0
+---
+# Detection + tracking only, for any live camera stream (HLS .m3u8 or RTSP URL).
+# No stop line / light ROI: every camera view needs its own calibration first.
+# Usage: ./build/traffic_violation --config configs/live_detection.yaml \
+#          --video "https://.../playlist.m3u8" --loop --no-output --preview out/live.jpg
+video: ""
+output: ""
+violations_dir: "out/live_violations"
+
+onnx: "models/yolov8n.onnx"
+engine: "models/yolov8n_fp16.engine"
+fp16: 1
+conf_threshold: 0.35
+nms_threshold: 0.5
+agnostic_nms: 1
+# COCO ids: 0 person, 1 bicycle, 2 car, 3 motorcycle, 5 bus, 7 truck
+classes: [ 0, 1, 2, 3, 5, 7 ]
+
+track_iou_threshold: 0.3
+track_max_missed: 15
+track_min_hits: 2

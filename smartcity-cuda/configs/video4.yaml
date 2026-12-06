@@ -1,0 +1,35 @@
+%YAML:1.0
+---
+# Junction config for data/video4.mp4 (1280x720, Zenodo "Dataset for Traffic Evaluation").
+# Run from the repository root:  ./build/traffic_violation --config configs/video4.yaml
+# Download the video first:      bash scripts/get_videos.sh
+video: "data/video4.mp4"
+output: "out/video4_annotated.mp4"
+violations_dir: "out/video4_violations"
+
+onnx: "models/yolov8n.onnx"
+engine: "models/yolov8n_fp16.engine"
+fp16: 1
+conf_threshold: 0.35
+nms_threshold: 0.5
+agnostic_nms: 1
+# COCO ids: 1 bicycle, 2 car, 3 motorcycle, 5 bus, 7 truck
+classes: [ 1, 2, 3, 5, 7 ]
+
+# Stop line: the white line in front of the crosswalk. Cars drive UP the image,
+# away from the camera; the approach point is in the near lanes.
+stop_line: [ 0., 398., 1180., 468. ]
+approach_point: [ 640., 620. ]
+
+# Right-hand signal head, box kept inside its yellow housing.
+traffic_light_roi: [ 897, 44, 22, 50 ]
+
+light_min_saturation: 0.35
+light_min_value: 0.45
+light_min_lit_ratio: 0.02
+light_smoothing_frames: 5
+yellow_is_violation: 0
+
+track_iou_threshold: 0.3
+track_max_missed: 15
+track_min_hits: 2

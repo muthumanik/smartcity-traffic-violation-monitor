@@ -1,0 +1,35 @@
+%YAML:1.0
+---
+# Example junction config. All coordinates are in ORIGINAL video pixels.
+# Generate the scene part for your own video with the calibrate tool:
+#   ./build/calibrate --video your.mp4 --config configs/your.yaml
+video: "data/junction.mp4"
+output: "out/junction_annotated.mp4"
+violations_dir: "out/violations"
+
+onnx: "models/yolov8n.onnx"
+engine: "models/yolov8n_fp16.engine"
+fp16: 1
+conf_threshold: 0.35
+nms_threshold: 0.5
+agnostic_nms: 1
+# COCO ids: 1 bicycle, 2 car, 3 motorcycle, 5 bus, 7 truck
+classes: [ 1, 2, 3, 5, 7 ]
+
+# Stop line as [x1, y1, x2, y2] and one point on the side where cars wait.
+# PLACEHOLDER values for a 1920x1080 video - replace with calibrate output.
+stop_line: [ 300., 700., 1500., 700. ]
+approach_point: [ 900., 900. ]
+
+# Box around the traffic signal head as [x, y, width, height]. PLACEHOLDER.
+traffic_light_roi: [ 1600, 150, 60, 160 ]
+
+light_min_saturation: 0.35
+light_min_value: 0.45
+light_min_lit_ratio: 0.02
+light_smoothing_frames: 5
+yellow_is_violation: 0
+
+track_iou_threshold: 0.3
+track_max_missed: 15
+track_min_hits: 2
